@@ -126,10 +126,11 @@ public class Menus {
         String nomeBuscar = sc.nextLine();
 
 
-
             //Estrutura de repetição verifica todos os valores da lista e retorna apenas o valor desejado pelo usuario
             for (int x = 0; x < reservaCliente.getnomeReserva().length; x++) {
-                if (nomeBuscar.equals(reservaCliente.getnomeReserva()[x])) {
+
+                //Condição que transforma os valores dentro da lista nomeReserva em minuscula e pergunta se contem o nome digitado pelo usuario que o transforma em minusculo para fazer o filtro da busca
+                if (reservaCliente.getnomeReserva()[x].toLowerCase().contains(nomeBuscar.toLowerCase())) {
                     System.out.println("Nome achado: " + reservaCliente.getnomeReserva()[x] + ", o tipo de quarto do hospede: " + reservaCliente.getQuartoReserva()[x] + ", A quantidade de dias que o cliente reservou é: " + reservaCliente.getDiasReserva()[x] + ", O valor da reserva é: " + reservaCliente.getValorReserva()[x]);
                     break;
                 }
