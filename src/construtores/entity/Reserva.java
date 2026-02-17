@@ -16,7 +16,7 @@ public class Reserva {
     private static int contadorDias;
     private static int contadorValor;
 
-    public Reserva(String nome, String quarto){
+    public Reserva(int numeroDias, String quarto){
 
     }
 
@@ -25,18 +25,41 @@ public class Reserva {
         quartoReserva = new String[10];
         diasReserva = new int[10];
         valorReserva = new Double[10];
+
     }
 
-    public String getNome() {
-        return nome;
+    // Validação Dias
+    public void setnumeroDias(int dias) {
+        this.numeroDias = dias;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void getValidaDias() throws Exception{
+        this.numeroDias = validaDias(numeroDias);
     }
 
-    public String getQuarto() {
-        return quarto;
+    private int validaDias(int dias) throws Exception{
+        if(dias < 1){
+            throw new Exception("Numero de dias Invalido!!! Coloque Novamente");
+        }
+        return numeroDias;
+    }
+
+
+
+    //Validação valor Diaria
+    public void setValorDiaria(Double valorReserva) {
+        this.valorDiaria = valorReserva;
+    }
+
+    private Double validaValorDiaria(Double valorReserva) throws Exception{
+        if(valorReserva <= 0){
+            throw new Exception("Valor da diaria invalido!!! Coloque Novamente");
+        }
+        return valorDiaria;
+    }
+
+    public void getValidaValor() throws Exception{
+        this.valorDiaria = validaValorDiaria(valorDiaria);
     }
 
     //Nome
